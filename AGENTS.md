@@ -31,4 +31,4 @@ use the editor.
 
 ## ClearBreath migration architecture
 
-- Keep pure air-quality calculations and shared contracts in `src/domain` and `src/shared`, the imported dashboard in `src/web`, and provider/service code in `src/server`; expose the existing HTTP contracts through TanStack route handlers in `src/routes/api`. This keeps calculations reusable and provider credentials server-only.
+- Keep pure air-quality calculations and shared contracts in `src/domain` and `src/shared`, the imported dashboard in `src/web`, and provider/service code in `src/server`; expose HTTP contracts through TanStack route handlers in `src/routes/api` and route connected provider calls through server-only connector gateways. This keeps calculations reusable and credentials out of browser code.

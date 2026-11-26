@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState, type ReactElement } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactElement } from 'react';
 import { Button } from '@/components/ui/button';
 import { evidence } from '../../domain/data/evidence.js';
 import { CATEGORIES } from '../../domain/data/naqiBreakpoints.js';
@@ -45,31 +45,26 @@ interface ComputedIndoor {
 
 function ScenarioSvgBars({ scenarios }: { readonly scenarios: readonly IndoorScenario[] }): ReactElement {
   const { lang, t } = useI18n();
-  const titleId = useId();
   const maxCIn = Math.max(1, ...scenarios.map((s) => s.cIn));
-  const rowHeight = 32;
-  const svgHeight = scenarios.length * rowHeight + 8;
 
   return (
     <div className="space-y-2">
       <h3 className="text-base font-bold text-ink">{t.indoor.chartHeading}</h3>
-      <svg role="img" aria-labelledby={titleId} viewBox={`0 0 560 ${svgHeight}`} className="w-full h-auto">
-        <title id={titleId}>{t.indoor.chartTitle}</title>
-        {scenarios.map((sc, idx) => {
-          const y = idx * rowHeight + 4;
-          const barWidth = Math.max(4, Math.round((sc.cIn / maxCIn) * 230));
+      <div role="list" aria-label={t.indoor.chartTitle} className="space-y-2">
+        {scenarios.map((sc) => {
+          const barPercent = Math.max(1, (sc.cIn / maxCIn) * 100);
           const pctText = sc.id === 'baseline' ? '' : ` (${describeChange(sc.pctVsBaseline, lang)})`;
           return (
-            <g key={sc.id} transform={`translate(0, ${y})`}>
-              <text x="0" y="18" className="fill-ink text-xs font-medium">{sc.label}</text>
-              <rect x="190" y="5" width={barWidth} height="18" rx="3" className="fill-accent" />
-              <text x={198 + barWidth} y="18" className="fill-ink text-xs font-semibold">
-                {formatUgM3(sc.cIn)}{pctText}
-              </text>
-            </g>
+            <div key={sc.id} role="listitem" className="grid grid-cols-[minmax(5.5rem,10rem)_minmax(2rem,1fr)_max-content] items-center gap-x-2">
+              <span className="text-xs font-medium text-ink">{sc.label}</span>
+              <div className="h-4 overflow-hidden rounded-sm bg-surface-2" aria-hidden="true">
+                <div className="h-full rounded-sm bg-accent" style={{ width: `${barPercent}%` }} />
+              </div>
+              <span className="whitespace-nowrap text-xs font-semibold text-ink">{formatUgM3(sc.cIn)}{pctText}</span>
+            </div>
           );
         })}
-      </svg>
+      </div>
     </div>
   );
 }

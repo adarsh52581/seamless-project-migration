@@ -115,7 +115,7 @@ async function fetchMeasured(
 
   const from24h = new Date(nowMs - 24 * 60 * 60 * 1000).toISOString();
   const [latestResult, series] = await Promise.all([
-    openaq.getLatest(station.id).catch(() => ({})),
+    openaq.getLatest(station.id, station.sensors).catch(() => ({})),
     fetchSeries(openaq, station, from24h, nowUtc),
   ]);
 

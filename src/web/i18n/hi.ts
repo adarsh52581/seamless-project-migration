@@ -18,7 +18,7 @@ export const hi: Messages = {
     openAqAttribution:
       'OpenAQ v3 से लाइव स्टेशन माप, जो CPCB और राज्य प्रदूषण नियंत्रण बोर्ड जैसे आधिकारिक नेटवर्क से प्राप्त होते हैं।',
     forecastAttribution:
-      'Google Air Quality API से 48 घंटे का पूर्वानुमान, और विकल्प के रूप में Open-Meteo (CAMS मॉडल)।',
+      'Open-Meteo के CAMS मॉडल से प्रति घंटे 48 घंटे का पूर्वानुमान।',
     aqiMethod: 'CPCB 2014 मानकों के अनुसार भारतीय राष्ट्रीय AQI (NAQI) की गणना।',
     howNumbersHeading: 'आँकड़े कैसे तैयार होते हैं',
     howNumbersNote:

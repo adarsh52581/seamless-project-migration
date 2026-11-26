@@ -16,7 +16,7 @@ export const en = {
     openAqAttribution:
       'Live station measurements from OpenAQ v3, sourced from official monitoring networks including CPCB and state pollution control boards.',
     forecastAttribution:
-      'Hourly 48-hour forecasts from Google Air Quality API with Open-Meteo (CAMS model) fallback.',
+      'Hourly 48-hour forecasts from the Open-Meteo CAMS model.',
     aqiMethod: 'Indian National AQI (NAQI) computed using CPCB 2014 breakpoints.',
     howNumbersHeading: 'How the numbers are made',
     howNumbersNote:

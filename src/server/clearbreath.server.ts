@@ -1,6 +1,5 @@
 import { TypedCache } from "./cache.js";
 import { createOpenAqAdapter } from "./adapters/openaq.js";
-import { createGoogleAqAdapter } from "./adapters/googleAirQuality.js";
 import { createOpenMeteoAdapter } from "./adapters/openMeteo.js";
 import { createAirService } from "./services/airService.js";
 import {
@@ -21,13 +20,42 @@ const planLastGoodCache = new TypedCache<CachedPlanEntry>(100);
 const iaqCache = new TypedCache<CachedIaqEntry>(100);
 const iaqLastGoodCache = new TypedCache<CachedIaqEntry>(100);
 
+function createOpenAqGatewayFetch(): typeof fetch {
+  return async (input: RequestInfo | URL, init: RequestInit = {}) => {
+    const sourceUrl =
+      typeof input === "string"
+        ? new URL(input)
+        : input instanceof URL
+          ? input
+          : new URL(input.url);
+
+    if (sourceUrl.origin !== "https://api.openaq.org") {
+      throw new Error("Unexpected OpenAQ request host");
+    }
+
+    const lovableApiKey = process.env["LOVABLE_API_KEY"];
+    const openAqConnectionKey = process.env["UDC_OPENAQ_API_KEY"];
+    if (!lovableApiKey || !openAqConnectionKey) {
+      throw new Error("OpenAQ connection is not configured");
+    }
+
+    const headers = new Headers(input instanceof Request ? input.headers : undefined);
+    new Headers(init.headers).forEach((value, key) => headers.set(key, value));
+    headers.set("Authorization", `Bearer ${lovableApiKey}`);
+    headers.set("X-Connection-Api-Key", openAqConnectionKey);
+    headers.delete("X-API-Key");
+
+    const gatewayUrl =
+      `https://connector-gateway.lovable.dev/udc_openaq${sourceUrl.pathname}` +
+      sourceUrl.search;
+    return fetch(gatewayUrl, { ...init, headers });
+  };
+}
+
 export function getClearBreathServices() {
-  const openAqKey = process.env["OPENAQ_API_KEY"] ?? "";
-  const googleAirKey = process.env["GOOGLE_MAPS_API_KEY"] ?? "";
   const ai = createLovableAiClient();
   const airService = createAirService({
-    openaq: createOpenAqAdapter({ apiKey: openAqKey }),
-    ...(googleAirKey.trim() ? { google: createGoogleAqAdapter({ apiKey: googleAirKey }) } : {}),
+    openaq: createOpenAqAdapter({ fetchFn: createOpenAqGatewayFetch() }),
     openMeteo: createOpenMeteoAdapter(),
     cache: airCache,
     clock: () => new Date().toISOString(),
