@@ -1,23 +1,32 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { dashboardQueryOptions } from "@/lib/clearbreath.query";
+import App from "../web/App";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(dashboardQueryOptions),
+  head: () => ({
+    meta: [
+      { title: "ClearBreath — Air Quality for Indian Families" },
+      {
+        name: "description",
+        content:
+          "Check local air quality, plan lower-exposure routines, and estimate indoor air changes for your household.",
+      },
+      { property: "og:title", content: "ClearBreath — Air Quality for Indian Families" },
+      {
+        property: "og:description",
+        content:
+          "Live particulate readings, family routines, and indoor-air estimates for Indian cities.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+  const { data } = useSuspenseQuery(dashboardQueryOptions);
+  return <App initialAir={data.air} initialCities={data.cities} />;
 }

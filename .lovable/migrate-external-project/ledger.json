@@ -1,0 +1,24 @@
+{
+  "source": "code-archive",
+  "artifact": "clearbreath-main.zip",
+  "capabilities": [
+    { "capability": "application code and screens", "source": "React/Vite code archive", "outcome": "migrate", "status": "in_progress", "next_action": "Port the dashboard, domain calculations, uploads, and explanatory workflows into the TanStack app." },
+    { "capability": "database schema", "source": "No database schema or data-store configuration detected", "outcome": "not_applicable", "status": "verified", "next_action": "None; the source explicitly excludes accounts and databases." },
+    { "capability": "Lovable Cloud runtime", "source": "Connected during migration to support secure server-side integrations", "outcome": "use_for_server_operations", "status": "in_progress", "next_action": "Use secure server code and secrets only; do not add accounts or tables absent from the source." },
+    { "capability": "application records", "source": "No database tables or record export; bundled sample CSV/JSON files are test/demo inputs", "outcome": "not_applicable", "status": "verified", "next_action": "None; the app computes from live public data and user-entered profiles." },
+    { "capability": "authentication and user identities", "source": "Source project context lists accounts/login as a non-goal; no auth provider or user export detected", "outcome": "not_applicable", "status": "verified", "next_action": "None." },
+    { "capability": "authorization", "source": "No authenticated roles or private records detected", "outcome": "not_applicable", "status": "verified", "next_action": "None." },
+    { "capability": "uploaded file bytes", "source": "Household JSON and air-quality CSV are parsed in the browser; bundled sample files only", "outcome": "preserve_ephemeral_uploads", "status": "in_progress", "next_action": "Keep parsing and clearly label uploaded air readings as not live; no stored-file migration is required." },
+    { "capability": "OpenAQ measurements", "source": "OpenAQ v3 API and OPENAQ_API_KEY", "outcome": "retain_provider", "status": "pending_credentials", "next_action": "Preserve the integration and request OPENAQ_API_KEY securely before live verification." },
+    { "capability": "Google Air Quality forecast", "source": "Google Air Quality API and optional GOOGLE_MAPS_API_KEY", "outcome": "retain_provider", "status": "pending_credentials", "next_action": "Preserve the integration; use the Open-Meteo fallback when the Google key is unavailable." },
+    { "capability": "Open-Meteo forecast fallback", "source": "Open-Meteo Air Quality API", "outcome": "retain_provider", "status": "in_progress", "next_action": "Port and verify the keyless fallback." },
+    { "capability": "Gemini grounded explanations", "source": "Google Gemini 3.6 Flash with grounded JSON output and deterministic fallback", "outcome": "retain_model_through_lovable_ai", "status": "in_progress", "next_action": "Keep the exact model and use Lovable AI Gateway; no separate Gemini API key is needed." },
+    { "capability": "public application endpoints", "source": "GET /api/cities, GET /api/air, POST /api/plan, POST /api/iaq/explain, GET /api/health", "outcome": "migrate", "status": "in_progress", "next_action": "Recreate equivalent validated server-side operations in the Lovable app." },
+    { "capability": "OAuth callbacks", "source": "None detected", "outcome": "not_applicable", "status": "verified", "next_action": "None." },
+    { "capability": "webhooks", "source": "None detected", "outcome": "not_applicable", "status": "verified", "next_action": "None." },
+    { "capability": "scheduled jobs", "source": "None detected", "outcome": "not_applicable", "status": "verified", "next_action": "None." },
+    { "capability": "provider credentials", "source": "Environment variable names only; no secret values included", "outcome": "request_securely", "status": "pending_credentials", "next_action": "Use the secure secret form for OPENAQ_API_KEY and optionally GOOGLE_MAPS_API_KEY; Gemini API key is not needed with Lovable AI Gateway." },
+    { "capability": "cutover", "source": "Source README contains no published demo URL", "outcome": "new_preview", "status": "pending", "next_action": "Verify the new preview before any production cutover." },
+    { "capability": "end-to-end verification", "source": "Migration verification not yet run", "outcome": "verify", "status": "pending", "next_action": "Check the build, dashboard, live air fetch, profile-to-plan flow, uploads, and indoor simulator; OpenAQ and optional Google forecast verification depend on credentials." }
+  ]
+}

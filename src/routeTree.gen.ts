@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiAirRouteImport } from './routes/api/air'
+import { Route as ApiCitiesRouteImport } from './routes/api/cities'
+import { Route as ApiHealthRouteImport } from './routes/api/health'
+import { Route as ApiPlanRouteImport } from './routes/api/plan'
+import { Route as ApiIaqExplainRouteImport } from './routes/api/iaq/explain'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAirRoute = ApiAirRouteImport.update({
+  id: '/api/air',
+  path: '/api/air',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCitiesRoute = ApiCitiesRouteImport.update({
+  id: '/api/cities',
+  path: '/api/cities',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiHealthRoute = ApiHealthRouteImport.update({
+  id: '/api/health',
+  path: '/api/health',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPlanRoute = ApiPlanRouteImport.update({
+  id: '/api/plan',
+  path: '/api/plan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiIaqExplainRoute = ApiIaqExplainRouteImport.update({
+  id: '/api/iaq/explain',
+  path: '/api/iaq/explain',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api/air': typeof ApiAirRoute
+  '/api/cities': typeof ApiCitiesRoute
+  '/api/health': typeof ApiHealthRoute
+  '/api/plan': typeof ApiPlanRoute
+  '/api/iaq/explain': typeof ApiIaqExplainRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api/air': typeof ApiAirRoute
+  '/api/cities': typeof ApiCitiesRoute
+  '/api/health': typeof ApiHealthRoute
+  '/api/plan': typeof ApiPlanRoute
+  '/api/iaq/explain': typeof ApiIaqExplainRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api/air': typeof ApiAirRoute
+  '/api/cities': typeof ApiCitiesRoute
+  '/api/health': typeof ApiHealthRoute
+  '/api/plan': typeof ApiPlanRoute
+  '/api/iaq/explain': typeof ApiIaqExplainRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/api/air'
+    | '/api/cities'
+    | '/api/health'
+    | '/api/plan'
+    | '/api/iaq/explain'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/api/air'
+    | '/api/cities'
+    | '/api/health'
+    | '/api/plan'
+    | '/api/iaq/explain'
+  id:
+    | '__root__'
+    | '/'
+    | '/api/air'
+    | '/api/cities'
+    | '/api/health'
+    | '/api/plan'
+    | '/api/iaq/explain'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiAirRoute: typeof ApiAirRoute
+  ApiCitiesRoute: typeof ApiCitiesRoute
+  ApiHealthRoute: typeof ApiHealthRoute
+  ApiPlanRoute: typeof ApiPlanRoute
+  ApiIaqExplainRoute: typeof ApiIaqExplainRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/air': {
+      id: '/api/air'
+      path: '/api/air'
+      fullPath: '/api/air'
+      preLoaderRoute: typeof ApiAirRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/cities': {
+      id: '/api/cities'
+      path: '/api/cities'
+      fullPath: '/api/cities'
+      preLoaderRoute: typeof ApiCitiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/health': {
+      id: '/api/health'
+      path: '/api/health'
+      fullPath: '/api/health'
+      preLoaderRoute: typeof ApiHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/plan': {
+      id: '/api/plan'
+      path: '/api/plan'
+      fullPath: '/api/plan'
+      preLoaderRoute: typeof ApiPlanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/iaq/explain': {
+      id: '/api/iaq/explain'
+      path: '/api/iaq/explain'
+      fullPath: '/api/iaq/explain'
+      preLoaderRoute: typeof ApiIaqExplainRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiAirRoute: ApiAirRoute,
+  ApiCitiesRoute: ApiCitiesRoute,
+  ApiHealthRoute: ApiHealthRoute,
+  ApiPlanRoute: ApiPlanRoute,
+  ApiIaqExplainRoute: ApiIaqExplainRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

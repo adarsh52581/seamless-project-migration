@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## ClearBreath migration architecture
+
+- Keep pure air-quality calculations and shared contracts in `src/domain` and `src/shared`, the imported dashboard in `src/web`, and provider/service code in `src/server`; expose the existing HTTP contracts through TanStack route handlers in `src/routes/api`. This keeps calculations reusable and provider credentials server-only.
