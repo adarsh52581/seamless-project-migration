@@ -54,13 +54,13 @@ export function PollutantTable({ measured, fetchedAtUtc }: PollutantTableProps):
   return (
     <section
       aria-label={t.pollutants.heading}
-      className="rounded-lg border border-surface-2 bg-surface p-5 overflow-x-auto"
+      className="rounded-lg border border-border bg-card p-5 sm:p-6 overflow-x-auto shadow-sm"
     >
       <h2 className="text-base font-bold text-ink mb-3">{t.pollutants.heading}</h2>
       <table className="w-full text-left text-sm border-collapse">
         <caption className="sr-only">{t.pollutants.caption}</caption>
         <thead>
-          <tr className="border-b border-surface-2 text-ink-muted">
+          <tr className="border-b border-border text-ink-muted">
             <th scope="col" className="py-2 pr-4 font-semibold">
               {t.pollutants.pollutantCol}
             </th>
@@ -80,7 +80,7 @@ export function PollutantTable({ measured, fetchedAtUtc }: PollutantTableProps):
         </thead>
         <tbody>
           {rows.map((row) => (
-            <tr key={row.name} className="border-b border-surface-2 last:border-b-0">
+            <tr key={row.name} className="border-b border-border last:border-b-0">
               <th scope="row" className="py-2.5 pr-4 font-semibold text-ink">
                 {row.name}
               </th>

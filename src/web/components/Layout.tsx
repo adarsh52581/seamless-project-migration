@@ -1,4 +1,5 @@
 import type { ReactElement, ReactNode } from 'react';
+import { Wind } from 'lucide-react';
 import { LanguageToggle, useI18n } from '../i18n/index.js';
 
 export interface LayoutProps {
@@ -9,24 +10,29 @@ export function Layout({ children }: LayoutProps): ReactElement {
   const { t } = useI18n();
 
   return (
-    <div className="min-h-screen flex flex-col bg-surface text-ink">
+    <div className="min-h-screen flex flex-col bg-background text-foreground">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-surface focus:text-accent focus:ring-2 focus:ring-focus rounded-md"
       >
         {t.app.skipToContent}
       </a>
-      <header className="border-b border-surface-2 px-4 sm:px-6 py-3 bg-surface">
-        <div className="max-w-4xl mx-auto flex items-center justify-between gap-4">
-          <span className="text-xl font-bold tracking-tight text-ink">{t.app.name}</span>
+      <header className="sticky top-0 z-30 border-b border-border bg-background/90 px-4 sm:px-6 py-3 backdrop-blur-md">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <span className="grid size-10 place-items-center rounded-lg bg-primary text-primary-foreground shadow-sm">
+              <Wind className="size-5" aria-hidden="true" />
+            </span>
+            <span className="text-xl font-bold text-ink">{t.app.name}</span>
+          </div>
           <LanguageToggle />
         </div>
       </header>
-      <main id="main" className="flex-1 max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 w-full">
+      <main id="main" className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 py-7 sm:py-10 w-full">
         {children}
       </main>
-      <footer className="border-t border-surface-2 px-4 sm:px-6 py-6 bg-surface-2 text-ink-muted text-sm">
-        <div className="max-w-4xl mx-auto grid gap-6 sm:grid-cols-2">
+      <footer className="border-t border-border px-4 sm:px-6 py-7 bg-secondary/55 text-ink-muted text-sm">
+        <div className="max-w-7xl mx-auto grid gap-6 sm:grid-cols-2">
           <div>
             <h2 className="text-sm font-semibold text-ink mb-2">
               {t.footer.dataSourcesHeading}

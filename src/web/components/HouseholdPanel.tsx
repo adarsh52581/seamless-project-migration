@@ -1,4 +1,5 @@
 import { type ReactElement } from 'react';
+import { Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { HOUSEHOLD_PRESETS } from '../../domain/data/presets.js';
 import type { HouseholdProfile, UploadedSeries } from '../../shared/schemas.js';
@@ -32,7 +33,9 @@ function PresetGrid({
           return (
             <div
               key={p.id}
-              className="rounded-lg border border-surface-2 bg-surface p-3 space-y-2"
+              className={`rounded-md border p-4 space-y-3 transition-colors ${
+                isSelected ? 'border-primary bg-primary/5' : 'border-border bg-card'
+              }`}
             >
               <h4 className="text-sm font-bold text-ink">{p.title}</h4>
               {p.description && (
@@ -192,11 +195,16 @@ export function HouseholdPanel({
   return (
     <section
       aria-labelledby="household-heading"
-      className="rounded-lg border border-surface-2 bg-surface-2 p-4 sm:p-5 space-y-6"
+      className="border-t border-border pt-8 sm:pt-10 space-y-6"
     >
-      <h2 id="household-heading" className="text-xl font-bold text-ink">
-        {t.household.heading}
-      </h2>
+      <div className="flex items-center gap-3">
+        <span className="grid size-10 place-items-center rounded-md bg-citrus/30 text-warning-ink">
+          <Users className="size-5" aria-hidden="true" />
+        </span>
+        <h2 id="household-heading" className="text-2xl font-bold text-ink">
+          {t.household.heading}
+        </h2>
+      </div>
       <PresetGrid selectedId={profile.id} onSelect={handlePresetSelect} />
       <HouseholdSummaryForm profile={profile} onChange={onChange} />
       <div className="space-y-1.5">

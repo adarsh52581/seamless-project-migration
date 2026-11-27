@@ -51,7 +51,7 @@ function UploadedBanner({ fileName }: { readonly fileName: string }): ReactEleme
   return (
     <section
       aria-label={t.source.uploadedHeading}
-      className="rounded-lg border-2 border-danger bg-surface-2 p-4"
+      className="rounded-lg border border-danger bg-danger/10 p-4 shadow-sm"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="inline-flex items-center gap-2 text-danger font-bold text-sm">
@@ -117,7 +117,7 @@ export function SourceBadge({ report, clock = Date.now }: SourceBadgeProps): Rea
   return (
     <section
       aria-label={t.source.measuredHeading}
-      className="rounded-lg border border-surface-2 bg-surface-2 p-4 space-y-2 text-sm"
+      className="rounded-lg border border-border border-l-4 border-l-primary bg-card p-4 sm:p-5 space-y-2 text-sm shadow-sm"
     >
       {report.measured && <MeasuredSection measured={report.measured} nowMs={clock()} />}
       {report.forecast && (

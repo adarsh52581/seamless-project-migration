@@ -69,7 +69,7 @@ function CitySelectField({
         onChange={onChange}
         aria-describedby={hasError ? errorId : undefined}
         aria-invalid={hasError ? 'true' : undefined}
-        className="w-full min-h-11 px-3 py-2 rounded-md border border-ink-muted bg-surface text-ink text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+        className="w-full min-h-11 px-3 py-2 rounded-md border border-input bg-card text-ink text-base shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
       >
         {selectValue === CUSTOM_VALUE && (
           <option value={CUSTOM_VALUE}>{t.location.customLocationLabel}</option>
@@ -150,7 +150,7 @@ export function LocationPicker({
   };
 
   return (
-    <div className="bg-surface-2 rounded-lg p-4">
+    <div className="rounded-lg border border-border bg-secondary/55 p-4 sm:p-5 shadow-sm">
       <div className="flex flex-col sm:flex-row sm:items-end gap-3">
         <CitySelectField
           cities={cities}
@@ -165,7 +165,7 @@ export function LocationPicker({
           type="button"
           onClick={handleUseLocation}
           disabled={locating}
-          className="min-h-11 px-4 py-2 rounded-md bg-accent text-surface font-semibold text-sm inline-flex items-center justify-center gap-2 hover:opacity-95 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+          className="min-h-11 px-4 py-2 rounded-md bg-accent text-surface font-semibold text-sm inline-flex items-center justify-center gap-2 shadow-sm transition-opacity hover:opacity-95 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
         >
           <MapPin className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>{locating ? t.location.locating : t.location.useMyLocation}</span>

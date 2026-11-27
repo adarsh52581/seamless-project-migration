@@ -67,7 +67,7 @@ export function WarningBanners({ warnings }: WarningBannersProps): ReactElement 
         <div
           key={w.code}
           role="note"
-          className="rounded-md border border-ink-muted bg-surface-2 px-4 py-3 flex items-start gap-2.5 text-sm text-warning-ink"
+          className="rounded-md border border-citrus/70 bg-citrus/15 px-4 py-3 flex items-start gap-2.5 text-sm text-warning-ink"
         >
           <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
           <p>{t.status.warnings[w.code]}</p>

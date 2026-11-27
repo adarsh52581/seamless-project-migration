@@ -193,10 +193,10 @@ function AirDashboardContent({
 
   return (
     <Layout>
-      <div className="space-y-6">
-        <div className="space-y-2">
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">{t.app.headline}</h1>
-          <p className="text-ink-muted text-base leading-relaxed">{t.app.intro}</p>
+      <div className="dashboard-enter space-y-8 sm:space-y-10">
+        <div className="space-y-3">
+          <h1 className="max-w-4xl text-3xl sm:text-4xl font-extrabold leading-tight text-ink">{t.app.headline}</h1>
+          <p className="max-w-3xl text-ink-muted text-base sm:text-lg leading-relaxed">{t.app.intro}</p>
         </div>
         <LocationPicker
           cities={cities}
@@ -221,7 +221,7 @@ function AirDashboardContent({
             variant="default"
             type="button" disabled={plan.status === 'loading'} aria-busy={plan.status === 'loading'}
             onClick={() => void plan.postPlan(profile, location, uploadedAir ?? undefined, lang)}
-            className="min-h-11 px-6 py-3 rounded-md bg-accent text-surface text-base font-bold hover:opacity-90 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+            className="min-h-12 px-6 py-3 rounded-md bg-accent text-surface text-base font-bold shadow-sm transition-opacity hover:opacity-90 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
           >
             {plan.status === 'loading' ? t.household.buildingPlanButton : t.household.buildPlanButton}
           </Button>

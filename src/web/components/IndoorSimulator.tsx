@@ -109,7 +109,7 @@ function ResultsPanel({ computed, flaggedIds }: { readonly computed: ComputedInd
   return (
     <div className="space-y-5">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="rounded-lg border border-surface-2 bg-surface p-4 space-y-1">
+        <div className="rounded-md border border-border bg-secondary/45 p-4 space-y-1">
           <p className="text-xs font-semibold text-ink-muted">{t.indoor.estimatedPm25Label}</p>
           <p className="text-2xl font-extrabold text-ink">
             {computed.baseline ? formatUgM3(computed.baseline.cIn) : '—'}
@@ -119,7 +119,7 @@ function ResultsPanel({ computed, flaggedIds }: { readonly computed: ComputedInd
             <p className="text-xs text-ink-muted">{describeChange(computed.baseline.pctVsOutdoor, lang)} {t.indoor.vsOutdoorsLabel}</p>
           )}
         </div>
-        <div className="rounded-lg border border-surface-2 bg-surface p-4 space-y-1">
+        <div className="rounded-md border border-border bg-card p-4 space-y-1">
           <p className="text-xs font-semibold text-ink-muted">{t.indoor.recommendedCadrLabel}</p>
           <p className="text-2xl font-extrabold text-ink">{Math.round(computed.recCadr)} {t.indoor.unitM3h}</p>
         </div>
@@ -233,7 +233,7 @@ export default function IndoorSimulator({ profile, location, air, upload, postIa
   };
 
   return (
-    <section aria-labelledby="indoor-sim-heading" className="rounded-lg border border-surface-2 bg-surface-2 p-4 sm:p-6 space-y-6">
+    <section aria-labelledby="indoor-sim-heading" className="border-t border-border pt-8 sm:pt-10 space-y-6">
       <div className="space-y-1">
         <h2 id="indoor-sim-heading" className="text-xl font-bold text-ink">{t.indoor.heading}</h2>
         <p className="text-sm text-ink-muted">{t.indoor.intro}</p>

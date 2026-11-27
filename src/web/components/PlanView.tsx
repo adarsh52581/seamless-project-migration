@@ -86,7 +86,7 @@ function RoutineCard({
     .filter((f): f is Fact => f !== undefined);
 
   return (
-    <article className="rounded-lg border border-surface-2 bg-surface p-4 space-y-3">
+    <article className="rounded-md border border-border bg-card p-4 space-y-3 shadow-xs">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="space-y-0.5">
           <p className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
@@ -267,8 +267,8 @@ export default function PlanView({ response, profile, headingRef }: PlanViewProp
   }, [response, targetRef]);
 
   return (
-    <section aria-labelledby="plan-heading" className="rounded-lg border border-surface-2 bg-surface-2 p-4 sm:p-6 space-y-6">
-      <div className="rounded-lg border border-surface-2 bg-surface p-4 space-y-3">
+    <section aria-labelledby="plan-heading" className="border-t border-border pt-8 sm:pt-10 space-y-6">
+      <div className="rounded-lg border border-secondary bg-secondary/45 p-4 sm:p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 id="plan-heading" ref={targetRef} tabIndex={-1} className="text-xl font-bold text-ink">
             {t.plan.heading}

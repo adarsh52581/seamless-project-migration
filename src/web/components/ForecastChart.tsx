@@ -175,7 +175,7 @@ export function ForecastChart({ forecast }: ForecastChartProps): ReactElement {
     return (
       <section
         aria-label={t.forecast.heading}
-        className="rounded-lg border border-surface-2 bg-surface p-5"
+        className="rounded-lg border border-border bg-card p-5 shadow-sm"
       >
         <h2 className="text-base font-bold text-ink mb-2">{t.forecast.heading}</h2>
         <p className="text-sm text-ink-muted">{t.forecast.unavailable}</p>
@@ -191,7 +191,7 @@ export function ForecastChart({ forecast }: ForecastChartProps): ReactElement {
   return (
     <section
       aria-label={t.forecast.heading}
-      className="rounded-lg border border-surface-2 bg-surface p-5 space-y-4"
+      className="rounded-lg border border-border bg-card p-5 sm:p-6 space-y-4 shadow-sm"
     >
       <div className="space-y-1">
         <h2 className="text-base font-bold text-ink">{t.forecast.heading}</h2>
@@ -199,7 +199,9 @@ export function ForecastChart({ forecast }: ForecastChartProps): ReactElement {
           {summaryText}
         </p>
       </div>
-      <ForecastSvg points={points} maxPm25={maxPm25} titleId={titleId} summaryId={summaryId} />
+      <div className="overflow-hidden rounded-md border border-border bg-secondary/35 px-2 py-3">
+        <ForecastSvg points={points} maxPm25={maxPm25} titleId={titleId} summaryId={summaryId} />
+      </div>
       <ForecastDataTable points={points} />
     </section>
   );
